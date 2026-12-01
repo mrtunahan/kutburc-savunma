@@ -53,6 +53,7 @@ Bu proje kaynak dosyalarını içerir; hazır APK/AAB içermez.
    KEYSTORE=/home/KULLANICI/kutburc-upload.jks
    KEY_ALIAS=kutburc
    KEY_PASS='anahtar-şifren'
+   PKG=com.mrtunahan.kutburc   # isteğe bağlı: paket adı (ilk Play yüklemesinden sonra değiştirilemez)
    ```
 4. Derle: `./tools/android-derle.sh 1 1.0` (her yüklemede ilk sayıyı artır). Çıktı: `build/kutburc-savunma.aab`.
 

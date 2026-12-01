@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 VC="${1:?versionCode ver: ./tools/android-derle.sh 1}"
 VN="${2:-1.$((VC - 1))}"
-PKG="com.mrtunahan.kutburc"
+PKG_DEFAULT="com.mrtunahan.kutburc"
 GV="4.5.1"
 GODOT_DIR="$HOME/.local/godot-$GV"
 GODOT="$GODOT_DIR/Godot_v${GV}-stable_linux.x86_64"
@@ -19,6 +19,7 @@ URL="https://github.com/godotengine/godot/releases/download/${GV}-stable"
 [ -f android-imza.cfg ] || { echo "android-imza.cfg yok. README_TR.md 'Sunucuda Android derleme' bölümüne bak."; exit 1; }
 # shellcheck disable=SC1091
 . ./android-imza.cfg
+PKG="${PKG:-$PKG_DEFAULT}"
 : "${KEYSTORE:?android-imza.cfg içinde KEYSTORE yok}" "${KEY_ALIAS:?KEY_ALIAS yok}" "${KEY_PASS:?KEY_PASS yok}"
 : "${ANDROID_HOME:?ANDROID_HOME tanımlı değil (ör. export ANDROID_HOME=\$HOME/android-sdk)}"
 command -v java >/dev/null || { echo "Java bulunamadı (JDK 17 kur: sudo apt install openjdk-17-jdk)"; exit 1; }
