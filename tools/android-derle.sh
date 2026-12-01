@@ -10,6 +10,7 @@ cd "$(dirname "$0")/.."
 VC="${1:?versionCode ver: ./tools/android-derle.sh 1}"
 VN="${2:-1.$((VC - 1))}"
 PKG_DEFAULT="com.mrtunahan.kutburc"
+SDK=36   # Google Play'in istediği en düşük hedef API düzeyi
 GV="4.5.1"
 GODOT_DIR="$HOME/.local/godot-$GV"
 GODOT="$GODOT_DIR/Godot_v${GV}-stable_linux.x86_64"
@@ -77,7 +78,7 @@ export_path="build/kutburc-savunma.aab"
 gradle_build/use_gradle_build=true
 gradle_build/export_format=1
 gradle_build/min_sdk=""
-gradle_build/target_sdk=""
+gradle_build/target_sdk="$SDK"
 architectures/armeabi-v7a=true
 architectures/arm64-v8a=true
 architectures/x86=false
@@ -103,6 +104,9 @@ if [ ! -f android/.build_version ] || [ "$(cat android/.build_version)" != "${GV
   touch android/build/.gdignore
 fi
 
+# Gradle şablonunu hedef API düzeyiyle derle (config.gradle'daki compileSdk/targetSdk)
+sed -i -E "s/(compileSdk *: *)[0-9]+/\1$SDK/; s/(targetSdk *: *)[0-9]+/\1$SDK/" android/build/config.gradle 2>/dev/null || true
+[ -d "$ANDROID_HOME/platforms/android-$SDK" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$SDK" >/dev/null
 mkdir -p build
 "$GODOT" --headless --path . --import || true
 "$GODOT" --headless --path . --export-release "Android" "build/kutburc-savunma.aab"
