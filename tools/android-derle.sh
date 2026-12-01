@@ -7,6 +7,8 @@
 # Gerekenler: Java (JDK 17+), ANDROID_HOME (Android SDK) ve android-imza.cfg (bkz. README_TR.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Önce güncel betiği çek, sonra onu baştan çalıştır (çalışan betik değişirse bash eski satırlarla devam eder)
+if [ -z "${DERLE_GUNCEL:-}" ]; then git pull --ff-only || true; DERLE_GUNCEL=1 exec bash "$0" "$@"; fi
 VC="${1:?versionCode ver: ./tools/android-derle.sh 1}"
 VN="${2:-1.$((VC - 1))}"
 PKG_DEFAULT="com.mrtunahan.kutburc"
@@ -31,7 +33,6 @@ if ! keytool -list -keystore "$KEYSTORE" -storepass "$KEY_PASS" >/dev/null 2>&1;
 if ! keytool -list -keystore "$KEYSTORE" -storepass "$KEY_PASS" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
   echo "KEY_ALIAS bu anahtar dosyasında yok. Dosyadaki adlar:"; keytool -list -keystore "$KEYSTORE" -storepass "$KEY_PASS" 2>/dev/null | grep -i "entry" ; exit 1; fi
 
-git pull --ff-only || true
 export GODOT_SILENCE_ROOT_WARNING=1
 grep -q "import_etc2_astc=true" project.godot || sed -i "/^\[rendering\]/a textures/vram_compression/import_etc2_astc=true" project.godot
 
