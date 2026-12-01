@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # Önce güncel betiği çek, sonra onu baştan çalıştır (çalışan betik değişirse bash eski satırlarla devam eder)
-if [ -z "${DERLE_GUNCEL:-}" ]; then git pull --ff-only || true; DERLE_GUNCEL=1 exec bash "$0" "$@"; fi
+if [ -z "${DERLE_GUNCEL:-}" ]; then git pull --ff-only || true; DERLE_GUNCEL=1 exec bash "$(pwd)/tools/android-derle.sh" "$@"; fi
 VC="${1:?versionCode ver: ./tools/android-derle.sh 1}"
 VN="${2:-1.$((VC - 1))}"
 PKG_DEFAULT="com.mrtunahan.kutburc"
