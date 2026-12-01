@@ -52,7 +52,7 @@ Bu proje kaynak dosyalarını içerir; hazır APK/AAB içermez.
    ```
    KEYSTORE=/home/KULLANICI/kutburc-upload.jks
    KEY_ALIAS=kutburc
-   KEY_PASS=anahtar-şifren
+   KEY_PASS='anahtar-şifren'
    ```
 4. Derle: `./tools/android-derle.sh 1 1.0` (her yüklemede ilk sayıyı artır). Çıktı: `build/kutburc-savunma.aab`.
 

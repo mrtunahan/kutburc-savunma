@@ -23,6 +23,11 @@ URL="https://github.com/godotengine/godot/releases/download/${GV}-stable"
 : "${ANDROID_HOME:?ANDROID_HOME tanımlı değil (ör. export ANDROID_HOME=\$HOME/android-sdk)}"
 command -v java >/dev/null || { echo "Java bulunamadı (JDK 17 kur: sudo apt install openjdk-17-jdk)"; exit 1; }
 export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
+[ -f "$KEYSTORE" ] || { echo "Anahtar dosyası yok: $KEYSTORE"; exit 1; }
+if ! keytool -list -keystore "$KEYSTORE" -storepass "$KEY_PASS" >/dev/null 2>&1; then
+  echo "KEY_PASS anahtar dosyasının şifresiyle uyuşmuyor (android-imza.cfg). Şifrede \$ ya da boşluk varsa tek tırnak içine yaz: KEY_PASS='şifre'"; exit 1; fi
+if ! keytool -list -keystore "$KEYSTORE" -storepass "$KEY_PASS" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
+  echo "KEY_ALIAS bu anahtar dosyasında yok. Dosyadaki adlar:"; keytool -list -keystore "$KEYSTORE" -storepass "$KEY_PASS" 2>/dev/null | grep -i "entry" ; exit 1; fi
 
 git pull --ff-only || true
 export GODOT_SILENCE_ROOT_WARNING=1
