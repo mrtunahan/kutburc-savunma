@@ -25,6 +25,8 @@ command -v java >/dev/null || { echo "Java bulunamadı (JDK 17 kur: sudo apt ins
 export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
 
 git pull --ff-only || true
+export GODOT_SILENCE_ROOT_WARNING=1
+grep -q "import_etc2_astc=true" project.godot || sed -i "/^\[rendering\]/a textures/vram_compression/import_etc2_astc=true" project.godot
 
 if [ ! -x "$GODOT" ]; then
   echo "Godot $GV indiriliyor..."
