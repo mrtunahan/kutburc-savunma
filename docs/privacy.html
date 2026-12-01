@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1119">
+  <title>Gizlilik Bildirimi · KUTBURC Savunma</title>
+  <link rel="icon" href="assets/app_icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1119;--panel:#111b27;--line:#263748;--text:#edf2e9;--muted:#aab9bc;--gold:#e8b86a;--teal:#70d4be}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#203329 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(820px,calc(100% - 36px));margin:0 auto;padding:38px 0 72px}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+    .back{font-size:.9rem;color:var(--gold)}h1{font-family:Georgia,serif;font-size:clamp(2.3rem,7vw,4rem);line-height:1.08;margin:30px 0 10px}h2{font-family:Georgia,serif;color:var(--gold);font-size:1.45rem;margin:32px 0 8px}
+    .date{color:var(--muted);font-size:.9rem}.intro,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:24px}.intro{border-left:3px solid var(--teal)}p{margin:10px 0}ul{padding-left:22px;color:var(--muted)}.footer{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;color:var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./">← KUTBURC Savunma proje sayfası</a>
+    <h1>Gizlilik Bildirimi</h1>
+    <p class="date">Son güncelleme: 1 Aralık 2026</p>
+    <section class="intro"><strong>Kısa özet:</strong> Mevcut açık kaynak sürümü kişisel veri toplamaz veya sunucuya göndermez. Oyun ilerlemesi ve ayarlar cihazda saklanır. Reklam, analiz ve ödeme SDK'ları şu an projeye bağlı değildir.</section>
+
+    <h2>Uygulama içinde saklanan bilgiler</h2>
+    <p>Oyun; açılmış cepheleri, Salvage ve Elmas bakiyesini, kalıcı geliştirmeleri, Sonsuz Mod rekorlarını ve oyuncunun ses tercihlerini yerel olarak kaydeder. Godot kullanıcı veri alanındaki <code>user://profile.cfg</code> dosyası kullanılır. Bu kayıtlar mevcut projede çevrimiçi hesaba veya oyun sunucusuna gönderilmez.</p>
+
+    <h2>Reklamlar ve satın almalar</h2>
+    <p>Kaynak kodunda reklam ve mağaza bağlantısı için adapter noktaları bulunur, ancak mevcut sürümde canlı reklam ağı SDK'sı veya Google Play Billing bağlantısı yoktur. Bu nedenle şu an uygulamanın bu entegrasyonlar üzerinden veri aktardığı bir akış bulunmaz.</p>
+
+    <h2>Analitik ve ağ bağlantısı</h2>
+    <p>Mevcut sürümde analitik, hesap girişi, uzaktaki rekor tablosu veya oyun profili senkronizasyonu uygulanmamıştır. GitHub Pages üzerinden bu belgeyi veya proje kaynaklarını ziyaret ettiğinde, web barındırma sağlayıcısı kendi sunucu kayıtlarını işleyebilir; bu işlem oyunun yerel kayıt mekanizmasından ayrıdır.</p>
+
+    <h2>Gelecekteki sürümler</h2>
+    <p>Bir sürüme reklam, analiz, ödeme ya da çevrimiçi servis eklenirse bu bildirim güncellenmeli; ilgili sağlayıcı, aktarılan veri türleri ve tercihler açıklanmalıdır. Mağazadan indirilen sürümün gizlilik uygulamaları, dağıtım anındaki sürüm ve bağlı servisler esas alınarak değerlendirilmelidir.</p>
+
+    <h2>İletişim ve proje kaynakları</h2>
+    <p>Gizlilik bildirimiyle ilgili soru veya düzeltme talepleri için <a href="https://github.com/mrtunahan/kutburc-savunma/issues">GitHub Issues</a> üzerinden bildirim açabilirsin. Kaynak kodu, özellik kapsamı ve gereksinimler proje deposunda yayımlanır.</p>
+
+    <footer class="footer"><a href="https://github.com/mrtunahan/kutburc-savunma">Proje deposu</a> · <a href="requirements.html">Gereksinimler</a> · <a href="game-design.html">Oyun tasarımı</a></footer>
+  </main>
+</body>
+</html>

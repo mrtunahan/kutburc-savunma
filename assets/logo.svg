@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+  <defs>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eafcff"/><stop offset=".45" stop-color="#67eaff"/><stop offset="1" stop-color="#338ac8"/></linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#233d61"/><stop offset="1" stop-color="#101a31"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="960" height="300" rx="24" fill="#071126"/>
+  <g transform="translate(42 32)">
+    <path d="M118 7 218 63v116l-100 57-100-57V63z" fill="url(#plate)" stroke="#59dff8" stroke-width="5"/>
+    <path d="m118 30 76 43v88l-76 44-76-44V73z" fill="none" stroke="#367b9f" stroke-width="3"/>
+    <path d="M62 169V108h28V88h27V67h28v21h27v20h27v61h-29v-36h-29v36h-31v-36H91v36z" fill="none" stroke="url(#cyan)" stroke-width="10" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M110 169v-32q8-18 17 0v32" fill="none" stroke="#f0ffff" stroke-width="6"/>
+    <path d="M33 207h170" stroke="#53d9f4" stroke-width="4" opacity=".7"/>
+  </g>
+  <text x="302" y="145" fill="#eefaff" font-family="Arial,sans-serif" font-size="84" font-weight="800" letter-spacing="5">KUTBURC</text>
+  <text x="302" y="231" fill="url(#cyan)" font-family="Arial,sans-serif" font-size="78" font-weight="800" letter-spacing="3">SAVUNMA</text>
+  <text x="652" y="270" fill="#d1b078" font-family="Arial,sans-serif" font-size="19" letter-spacing="3">SON KALE • SON NÖBET</text>
+</svg>
